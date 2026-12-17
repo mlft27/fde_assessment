@@ -1,0 +1,101 @@
+{
+  "threshold": 0.8,
+  "extraction_accuracy": 0.9474,
+  "match_precision": 1.0,
+  "match_recall": 0.5294,
+  "additional_metrics": {
+    "lines_expected": 19,
+    "lines_correctly_extracted": 18,
+    "extra_lines": 0,
+    "auto_matched": {
+      "precision": 1.0,
+      "recall": 0.5294,
+      "correct": 9,
+      "matched": 9,
+      "matchable": 17
+    },
+    "all_proposed_matches_including_review": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "correct": 17,
+      "matched": 17,
+      "matchable": 17
+    },
+    "unmatchable_lines_sent_to_review": 1.0,
+    "per_rfq": {
+      "rfq_01_email": {
+        "match_precision": 1.0,
+        "match_recall": 1.0
+      },
+      "rfq_02_clearwater": {
+        "match_precision": 1.0,
+        "match_recall": 0.5
+      },
+      "rfq_03_tricounty": {
+        "match_precision": 1.0,
+        "match_recall": 0.2857
+      }
+    },
+    "threshold_sweep": {
+      "0.5": {
+        "precision": 1.0,
+        "recall": 0.5294,
+        "correct": 9,
+        "matched": 9,
+        "matchable": 17
+      },
+      "0.6": {
+        "precision": 1.0,
+        "recall": 0.5294,
+        "correct": 9,
+        "matched": 9,
+        "matchable": 17
+      },
+      "0.7": {
+        "precision": 1.0,
+        "recall": 0.5294,
+        "correct": 9,
+        "matched": 9,
+        "matchable": 17
+      },
+      "0.75": {
+        "precision": 1.0,
+        "recall": 0.5294,
+        "correct": 9,
+        "matched": 9,
+        "matchable": 17
+      },
+      "0.8": {
+        "precision": 1.0,
+        "recall": 0.5294,
+        "correct": 9,
+        "matched": 9,
+        "matchable": 17
+      },
+      "0.85": {
+        "precision": 1.0,
+        "recall": 0.5294,
+        "correct": 9,
+        "matched": 9,
+        "matchable": 17
+      },
+      "0.9": {
+        "precision": 1.0,
+        "recall": 0.5294,
+        "correct": 9,
+        "matched": 9,
+        "matchable": 17
+      },
+      "0.95": {
+        "precision": 1.0,
+        "recall": 0.2941,
+        "correct": 5,
+        "matched": 5,
+        "matchable": 17
+      }
+    },
+    "errors": [
+      "rfq_03_tricounty line 6: unit expected EA, got PAIL"
+    ]
+  }
+}

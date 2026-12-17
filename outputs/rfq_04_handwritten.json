@@ -1,0 +1,23 @@
+{
+  "rfq_id": "rfq_04_handwritten",
+  "customer_id": null,
+  "customer_name": null,
+  "lines": [
+    {
+      "line": 1,
+      "as_written": "rfq_04_handwritten.png",
+      "quantity": null,
+      "unit": null,
+      "ridgeline_part_number": null,
+      "match_method": null,
+      "confidence": null,
+      "needs_review": true,
+      "flags": [
+        "stub",
+        "not_matched"
+      ],
+      "note": "Photo input is not read automatically. A quote specialist must key in the whole RFQ."
+    }
+  ],
+  "non_item_rows": []
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7deff712-6809-4b2b-a5f2-71978c5185e7",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Suprith\\Job Search\\fullstack\\Assessment\\final\\fde_assessment\\.archify\\workflow-quote-desk-20261216-221652\\candidate.json",
+  "output": "C:\\Suprith\\Job Search\\fullstack\\Assessment\\final\\fde_assessment\\.archify\\workflow-quote-desk-20261216-221652\\quote-desk.html",
+  "specification": {
+    "sha256": "61a5a795fc247a1b7255251046672bda73d8f855173834c1082dd246f610402a",
+    "bytes": 3300
+  },
+  "artifact": {
+    "sha256": "1b98f6547314417d9a009a8883c88df1ad685bb0fa12810901f79c2da515b7a2",
+    "bytes": 933080
+  }
+}

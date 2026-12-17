@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Ridgeline Quote Desk: RFQ to reviewed draft",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-quote-desk-20261216-221652/quote-desk.html",
+    "legend": { "mode": "hidden" }
+  },
+  "lanes": [
+    { "id": "extract", "label": "Extract" },
+    { "id": "match", "label": "Match" },
+    { "id": "review", "label": "Draft, review, evaluate" }
+  ],
+  "nodes": [
+    { "id": "rfq", "lane": "extract", "col": 0, "type": "external", "label": "RFQ file", "sublabel": "email, PDF, Excel, photo" },
+    { "id": "read", "lane": "extract", "col": 1, "type": "backend", "label": "Read rows", "sublabel": "photo becomes a stub" },
+    { "id": "llm", "lane": "extract", "col": 2, "type": "cloud", "label": "LLM extraction", "sublabel": "LangChain, gpt-4o" },
+    { "id": "checks", "lane": "extract", "col": 3, "type": "security", "label": "Source checks", "sublabel": "unsupported = flag" },
+    { "id": "partno", "lane": "match", "col": 1, "type": "backend", "label": "Part number", "sublabel": "exact RL match" },
+    { "id": "xref", "lane": "match", "col": 2, "type": "database", "label": "Cross-reference", "sublabel": "competitor numbers" },
+    { "id": "agent", "lane": "match", "col": 3, "type": "cloud", "label": "Agentic RAG", "sublabel": "searches catalog" },
+    { "id": "guards", "lane": "match", "col": 4, "type": "security", "label": "Agent guards", "sublabel": "retrieved + sizes" },
+    { "id": "route", "lane": "match", "col": 5, "type": "security", "label": "Score and flag", "sublabel": "threshold 0.8" },
+    { "id": "draft", "lane": "review", "col": 5, "type": "database", "label": "Draft JSON", "sublabel": "outputs/" },
+    { "id": "person", "lane": "review", "col": 4, "type": "external", "label": "Quote specialist", "sublabel": "approves every quote" },
+    { "id": "eval", "lane": "review", "col": 2, "type": "backend", "label": "evaluate.py", "sublabel": "rfq_01 to 03 keys" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "rfq", "to": "read" },
+    { "id": "e2", "from": "read", "to": "llm" },
+    { "id": "e3", "from": "llm", "to": "checks" },
+    { "id": "e4", "from": "checks", "to": "partno", "label": "line items" },
+    { "id": "e5", "from": "partno", "to": "xref", "label": "no RL" },
+    { "id": "e6", "from": "xref", "to": "agent", "label": "unlisted" },
+    { "id": "e7", "from": "agent", "to": "guards" },
+    { "id": "e8", "from": "guards", "to": "route" },
+    { "id": "e9", "from": "route", "to": "draft" },
+    { "id": "e10", "from": "draft", "to": "person", "label": "review" },
+    { "id": "e11", "from": "draft", "to": "eval", "label": "scored", "variant": "dashed", "role": "branch", "fromSide": "bottom", "toSide": "bottom", "route": "bottom-channel" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Matching order", "items": ["Each line stops at the first step that applies: exact part number, then cross-reference, then the agent", "A match from an earlier step goes straight to scoring", "A keyword matcher cross-checks the agent"] },
+    { "dot": "rose", "title": "Goes to review", "items": ["Any blocking flag, no match, or confidence below 0.8", "Photo and unreadable files: whole RFQ", "Nothing is sent to a customer automatically"] }
+  ]
+}
